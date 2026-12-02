@@ -29,7 +29,7 @@ mold最新的3.x版本使用Rust，这意味着其内存安全性相比GNU ld、
 let ubuntu_deps = [
     autoconf automake autotools-dev bc bear bison build-essential
     clang-format cmake curl device-tree-compiler doxygen flex gawk git
-    gperf help2man libboost-all-dev libboost-iostreams-dev libboost-log-dev
+    gperf help2man jq libboost-all-dev libboost-iostreams-dev libboost-log-dev
     libboost-program-options-dev libcapstone-dev libelf-dev libexpat-dev
     libglib2.0-dev libgmp-dev libgoogle-perftools-dev libhdf5-serial-dev
     libmpc-dev libmpfr-dev libncurses-dev libpng-dev libprotobuf-dev
@@ -44,7 +44,7 @@ sudo apt -y install ...$ubuntu_deps
 ```nu [Arch Linux]
 let arch_deps = [
     base-devel boost capstone cmake dtc git gperftools help2man hdf5
-    jdk17-openjdk make mold ninja nlohmann-json openssh protobuf scons
+    jdk17-openjdk jq make mold ninja nlohmann-json openssh protobuf scons
     zlib-ng-compat
 ]
 sudo pacman -S --needed --noconfirm ...$arch_deps
@@ -173,6 +173,7 @@ Spike：
 
 ```nu
 cd ($WORK_DIR)/riscv-isa-sim
+git submodule update --init --recursive --depth 1
 mkdir build
 cd build
 with-env {
@@ -249,8 +250,8 @@ let llvm_build_args = [
     -DCMAKE_LINKER_TYPE=MOLD
 ]
 cmake -G Ninja ../llvm ...$llvm_build_args
-# 编译 LLVM。内存不够大会导致编译失败，建议使用 `ninja -j <一个小一些的数字>`
-# 我 WSL 给了 16G 内存和 4G Swap，然而 `ninja -j 18` 直接崩崩炸弹
+# 编译 MLIR。内存不够大会导致编译失败，建议使用 `ninja -j <一个小一些的数字>`
+# 我 WSL 给了 16G 内存和 4G Swap，然而 `ninja -j 18` 还是崩崩炸弹……
 ninja
 
 cd ($WORK_DIR)/circt
