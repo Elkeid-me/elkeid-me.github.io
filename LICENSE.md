@@ -1,10 +1,10 @@
 # Anti-Anthropic Source-Available License (AASAL)
 
-Version: 1.0
-License Identifier: AASAL-1.0
-Covered Project: [Project Name]
-Copyright Holder: [Copyright Holder]
-Publication Date: [Publication Date]
+- Version: 1.0
+- License Identifier: AASAL-1.0
+- Covered Project: Elkeid Me's Blog
+- Copyright Holder: Copyright (c) 2022-2026 Elkeid Me
+- Publication Date: 2026-12-19
 
 ---
 
