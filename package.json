@@ -14,8 +14,8 @@
     "serve": "vite preview"
   },
   "dependencies": {
-    "valaxy": "1.6.4",
-    "valaxy-theme-yun": "1.6.4"
+    "valaxy": "~1.8.0",
+    "valaxy-theme-yun": "~1.8.0"
   },
   "devDependencies": {
     "typescript": "5.9.3"
